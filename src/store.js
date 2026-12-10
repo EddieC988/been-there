@@ -9,6 +9,8 @@ const SB_URL = import.meta.env.VITE_SUPABASE_URL;
 const SB_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || import.meta.env.VITE_SUPABASE_ANON_KEY;
 const sb = SB_URL && SB_KEY ? createClient(SB_URL, SB_KEY) : null;
 const BUCKET = 'photos';
+// Where the email confirmation link lands: the web app (the desktop app has no web address).
+const SITE = import.meta.env.VITE_SITE_URL;
 const LOCAL = 'beenthere.items.v2:local';
 
 export const cloudReady = !!sb;
@@ -67,7 +69,8 @@ export async function signIn(email, password) {
 }
 /** Resolves true when the new account is signed in right away, false when Supabase emails a confirmation link first. */
 export async function signUp(email, password) {
-  const { data, error } = await sb.auth.signUp({ email, password });
+  const back = '__TAURI_INTERNALS__' in window || !/^https?:/.test(location.protocol) ? SITE : location.origin + import.meta.env.BASE_URL;
+  const { data, error } = await sb.auth.signUp({ email, password, options: back ? { emailRedirectTo: back } : undefined });
   if (error) throw error;
   return !!data.session;
 }

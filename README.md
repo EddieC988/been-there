@@ -29,7 +29,7 @@ The app works without this, but each device keeps its own map. To sync:
 
 1. Create a free project at [supabase.com](https://supabase.com).
 2. In the project, open **SQL Editor → New query**, paste everything from [`supabase/schema.sql`](supabase/schema.sql) and press **Run**.
-3. Open **Authentication → Sign In / Providers → Email**. For a personal app you can turn off **Confirm email** so new accounts work right away. If you leave it on, also set **Authentication → URL Configuration → Site URL** to your web app address from step 3 below, so the confirmation link opens somewhere useful.
+3. Open **Authentication → URL Configuration** and set **Site URL** to your web app address (`https://<your-username>.github.io/<repo-name>/`, see step 3 below), so email confirmation links open the app. For a personal app you can instead turn off **Confirm email** under **Authentication → Sign In / Providers → Email**.
 4. Press **Connect** at the top of the project (or open **Settings → API Keys**) and copy the **Project URL** and the **publishable key** (`sb_publishable_…`; older projects call it the anon key, which also works). This key is meant to be public; the Row Level Security rules in the schema are what keep each person's map private. Never use the secret or service_role key here.
 5. Put both values in [`.env.production`](.env.production) and push. Every build (desktop and web) picks them up from there.
 
