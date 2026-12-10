@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Been There</title>
+<meta name="description" content="A travel map for the places you've visited and the trails you've hiked, with one map for the USA and one for the world.">
+<meta name="theme-color" content="#cbe5ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a1920" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Been There">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+</head>
+<body data-kind="place">
+
+<div id="load">Loading maps…</div>
+<svg id="map" role="application" aria-label="Map of your places">
+  <defs>
+    <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" style="fill:var(--land)"/><line y2="7" style="stroke:var(--line);stroke-width:1.4"/></pattern>
+    <clipPath id="cpC" clipPathUnits="objectBoundingBox"><circle cx=".5" cy=".5" r=".5"/></clipPath>
+    <clipPath id="cpS" clipPathUnits="objectBoundingBox"><rect width="1" height="1" rx=".24"/></clipPath>
+  </defs>
+  <g id="gMap"></g><g id="gMicro"></g><g id="gPins"></g>
+</svg>
+
+<header class="top">
+  <div class="seg card" role="group" aria-label="Which map">
+    <button data-t="us" aria-pressed="true">USA</button><button data-t="world" aria-pressed="false">World</button>
+  </div>
+  <span class="sp"></span>
+  <button class="icon card" id="acct" aria-label="Your account">
+    <svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+    <span class="av" id="av" hidden></span>
+  </button>
+  <button class="icon card" id="theme" aria-label="Switch between light and night mode">
+    <svg class="i moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+    <svg class="i sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+</header>
+<div id="stats" class="card" aria-live="polite"></div>
+<div class="zoom card">
+  <button id="zin" aria-label="Zoom in"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button id="zout" aria-label="Zoom out"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+  <button id="zfit" aria-label="Show the whole map"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</div>
+
+<div id="hint" class="card" hidden><span id="hintTxt"></span><button id="hintBtn">Cancel</button></div>
+<nav class="bar" aria-label="Add and browse">
+  <div class="seg card kinds" role="group" aria-label="Places or trails">
+    <button data-k="place" aria-pressed="true"><i class="dot"></i>Places</button><button data-k="trail" aria-pressed="false"><i class="tri"></i>Trails</button>
+  </div>
+  <button class="icon card" id="listBtn" aria-label="Show list"><svg class="i" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg></button>
+  <button id="add" aria-label="Add place"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span id="addLbl">Add</span></button>
+</nav>
+
+<section id="sheet" class="card" aria-live="polite"><div id="sheetBody"></div></section>
+<div id="toast" role="status"><span id="toastTxt"></span><button id="toastBtn" hidden></button></div>
+
+<div id="lb" hidden role="dialog" aria-label="Photos">
+  <div class="lb-top"><div><b id="lbT"></b><span id="lbN"></span></div><button id="lbX" aria-label="Close photos"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div id="lbSc"></div>
+  <button class="lb-nav" id="lbP" aria-label="Previous photo"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="lb-nav" id="lbNx" aria-label="Next photo"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
